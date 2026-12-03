@@ -2,9 +2,12 @@
 
 module Leonardita
   module Dcb
-    class Workshops < ScheduleScrapper
-      def initialize
-        super("http://dcb.ingenieria.unam.mx/index.php/talleres/")
+    # Workshops (talleres) schedule of the Division of Basic Sciences (DCB).
+    class Workshops < ScheduleScraper
+      URL = "https://dcb.ingenieria.unam.mx/talleres/"
+
+      def initialize(url = URL)
+        super
       end
     end
   end

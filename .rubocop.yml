@@ -1,26 +1,37 @@
+plugins:
+  - rubocop-minitest
+  - rubocop-rake
+
 AllCops:
+  TargetRubyVersion: 3.3
   NewCops: enable
   SuggestExtensions: false
-  TargetRubyVersion: 2.7
+  Exclude:
+    - "vendor/**/*"
+    - "test/fixtures/**/*"
 
 Style/StringLiterals:
-  Enabled: true
   EnforcedStyle: double_quotes
 
 Style/StringLiteralsInInterpolation:
-  Enabled: true
   EnforcedStyle: double_quotes
+
+Style/Documentation:
+  Enabled: false
 
 Layout/LineLength:
   Max: 120
 
-Metrics/AbcSize:
-  Max: 22
-
 Metrics/MethodLength:
   Max: 15
-  Exclude:
-    - test/leonardita/dcb/mentoring_test.rb
 
-Style/Documentation:
-  Enabled: false
+Metrics/AbcSize:
+  Max: 20
+
+Metrics/BlockLength:
+  Exclude:
+    - "test/**/*"
+    - "*.gemspec"
+
+Minitest/MultipleAssertions:
+  Max: 6
